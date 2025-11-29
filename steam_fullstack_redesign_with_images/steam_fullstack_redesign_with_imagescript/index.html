@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Steam FullStack — Giao diện mới (Images + Cart)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-row">
+      <h1 class="brand">Steam <span>FullStack</span></h1>
+      <div class="controls">
+        <input id="search" placeholder="Tìm game..." aria-label="Search games"/>
+        <select id="genre" aria-label="Filter by genre">
+          <option value="">Tất cả thể loại</option>
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>RPG</option>
+          <option>Indie</option>
+        </select>
+        <button id="refresh">Làm mới</button>
+        <button id="cartBtn" class="cart-btn" aria-label="Open cart">Giỏ (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Giao diện mới — Ảnh game thật & Giỏ hàng đầy đủ</h2>
+        <p>Chạy file <code>download_images.sh</code> để tải ảnh bìa chính thức từ Steam vào <code>assets/images</code>, hoặc upload thủ công.</p>
+      </div>
+      <img id="heroImg" src="assets/images/game1.jpg" alt="highlight" />
+    </section>
+
+    <section class="grid" id="gameGrid" aria-live="polite">
+      <!-- Cards injected by script.js -->
+    </section>
+
+    <!-- Modal for game details -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button id="modalClose" class="modal-close" aria-label="Đóng">&times;</button>
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-body">
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc"></p>
+          <div class="modal-meta">
+            <span id="modalGenre"></span>
+            <span id="modalPrice"></span>
+          </div>
+          <div class="quantity-row">
+            <label for="qty">Số lượng:</label>
+            <input id="qty" type="number" min="1" value="1" />
+          </div>
+          <button id="buyBtn" class="cta">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart sidebar -->
+    <aside id="cart" class="cart hidden" aria-hidden="true">
+      <div class="cart-header">
+        <h3>Giỏ hàng</h3>
+        <button id="closeCart" aria-label="Đóng giỏ">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items">
+        <!-- items -->
+      </div>
+      <div class="cart-footer">
+        <div class="totals">
+          <div>Tổng: <strong id="cartTotal">$0.00</strong></div>
+        </div>
+        <button id="checkoutBtn" class="cta">Thanh toán</button>
+      </div>
+    </aside>
+
+    <!-- Checkout modal -->
+    <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content column">
+        <button id="checkoutClose" class="modal-close" aria-label="Đóng">&times;</button>
+        <h3>Thanh toán (Demo)</h3>
+        <form id="checkoutForm">
+          <label>Họ tên <input name="name" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Địa chỉ <input name="address" required /></label>
+          <button type="submit" class="cta">Xác nhận đơn (Demo)</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© 2025 Steam FullStack — Demo thanh toán bằng front-end (no real payments).</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
